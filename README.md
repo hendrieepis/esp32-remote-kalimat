@@ -48,12 +48,12 @@ Jujur saja: **kalau kalian cuma perlu nyala dan mati, pakai tombol.** Lebih cepa
 ## Idenya: AI menerjemahkan, program yang memutuskan
 
 ```mermaid
-flowchart LR
-  A["HP<br/>aku mau tidur,<br/>tapi masih gerah"] -->|Wi-Fi| B["ESP32-C6"]
-  B -->|internet| C["DeepSeek<br/>menerjemahkan"]
-  C -->|"kipas: nyala, menit: 60"| D["ESP32-C6<br/>memeriksa"]
-  D -->|masuk akal| E["Relay nyala<br/>60 menit"]
-  D -->|aneh| F["Ditolak<br/>kipas tidak diubah"]
+flowchart TD
+  A["HP: aku mau tidur, tapi masih gerah"] -->|Wi-Fi| B["ESP32-C6 meneruskan"]
+  B -->|internet| C["DeepSeek menerjemahkan"]
+  C -->|"kipas: nyala, menit: 60"| D["ESP32-C6 memeriksa"]
+  D -->|masuk akal| E["Relay nyala 60 menit"]
+  D -->|aneh| F["Ditolak"]
 ```
 
 1. Kalian menulis kalimat bebas di HP.
