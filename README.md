@@ -1,35 +1,101 @@
-# Remote kalimat bebas untuk ESP32-C6
+# Ketik "gerah", kipasnya langsung nyala
 
-Ketik atau ucapkan di HP: **"aku mau tidur, tapi masih gerah"**. Kipasnya menyala satu jam, lalu mati sendiri.
+![HP mengirim kalimat "aku mau tidur, tapi masih gerah", lalu kipas menyala](gambar/remote-kalimat.png)
 
-Ini program untuk video episode 1 seri **ESP32 + AI**.
+Coba perhatikan kalimat ini: **"aku mau tidur, tapi masih gerah"**.
 
+Tidak ada kata "kipas". Tidak ada kata "nyala". Tapi kipasnya menyala satu jam, lalu mati sendiri waktu kalian sudah tidur.
+
+Kok ESP32 bisa paham?
+
+## Kenapa ini menarik?
+
+- **Tidak ada perintah yang harus dihafal.** Orang serumah bisa langsung memakainya, dengan bahasa sehari-hari.
+- **Tidak perlu memasang aplikasi.** Cukup browser di HP. Malas mengetik? Pakai mikrofon di keyboard.
+- **Murah.** Sekitar Rp900 untuk 1.000 kalimat (hitungan Desember 2026, harga bisa berubah).
+- **Polanya bisa dipakai lagi.** Hari ini kipas, besok lampu. Cara kerjanya sama.
+
+## Masalahnya: manusia tidak bicara seperti program
+
+Cara yang pertama terpikir biasanya `if`:
+
+```cpp
+// contoh saja, tidak dipakai di proyek ini
+if (kalimat.indexOf("nyala") >= 0) nyalakan(60);
 ```
-HP  ->  ESP32-C6  ->  DeepSeek          "aku mau tidur, tapi masih gerah"
-        ESP32-C6  <-  DeepSeek          {"kipas":"nyala","menit":60}
-        ESP32-C6  memeriksa, lalu menyalakan relay
+
+Sekarang coba tiga kalimat ini:
+
+| Kalimat | Maksudnya | Yang dilakukan `if` |
+|---|---|---|
+| sumuk banget | nyalakan | diam saja, tidak ada kata "nyala" |
+| jangan dinyalakan | jangan nyala | **malah menyala**, karena ada kata "nyala" |
+| nyalain sampai dua jam lagi | nyala 120 menit | nyala 60 menit, lamanya tidak terbaca |
+
+Bisa ditambal dengan `if` lagi. Lalu ada yang mengetik "panas", "hareudang", "setengah jam aja", dan daftarnya tidak pernah selesai.
+
+## Cara yang biasa dipakai
+
+| Cara | Bagusnya | Kurangnya |
+|---|---|---|
+| Tombol di halaman web, atau kirim `1` dan `0` | cepat, gratis, tidak bisa salah paham | cuma bisa yang ada tombolnya |
+| Kata kunci lewat Telegram atau MQTT | bisa dari luar rumah | perintahnya harus persis, dan lewat server orang lain |
+| Aplikasi IoT siap pakai | tampilannya sudah jadi | harus ikut aplikasi dan aturan layanannya |
+| Speaker pintar | bisa diajak bicara | perlu beli alatnya, dan perangkat kalian harus didukung |
+
+Jujur saja: **kalau kalian cuma perlu nyala dan mati, pakai tombol.** Lebih cepat dan gratis. Proyek ini berguna kalau kalimatnya bebas, dan maksudnya harus ditebak dulu.
+
+## Idenya: AI menerjemahkan, program yang memutuskan
+
+```mermaid
+flowchart LR
+  A["HP<br/>aku mau tidur,<br/>tapi masih gerah"] -->|Wi-Fi| B["ESP32-C6"]
+  B -->|internet| C["DeepSeek<br/>menerjemahkan"]
+  C -->|"kipas: nyala, menit: 60"| D["ESP32-C6<br/>memeriksa"]
+  D -->|masuk akal| E["Relay nyala<br/>60 menit"]
+  D -->|aneh| F["Ditolak<br/>kipas tidak diubah"]
 ```
 
-**AI menerjemahkan, program yang memutuskan.**
+1. Kalian menulis kalimat bebas di HP.
+2. ESP32-C6 mengirimnya ke DeepSeek. **AI-nya tidak ada di dalam ESP32.**
+3. DeepSeek membalas data pendek: `{"kipas":"nyala","menit":60}`.
+4. ESP32-C6 memeriksa balasan itu. Masuk akal? Baru relay dinyalakan.
 
-## Baca ini dulu
+Langkah 4 yang paling penting. AI bisa salah, jadi AI tidak pernah menyentuh relay secara langsung.
 
-- **AI-nya tidak ada di dalam ESP32.** Kalimatnya dikirim ke DeepSeek lewat internet.
-- **Berbayar**, tapi murah: sekitar Rp900 untuk 1.000 kalimat (hitungan Desember 2026, harga bisa berubah).
-- **Jangan dipakai untuk kompor, pemanas, atau kunci pintu.** AI bisa salah.
-- **Kipas listrik PLN?** Jangan menyentuh papannya waktu tersambung. Untuk belajar, pakai kipas USB, atau cukup lihat lampu relay-nya.
-- **Kunci API ikut tersimpan di alat.** Untuk dipakai sendiri tidak apa-apa. Jangan bagikan alat atau file `.bin`-nya.
+Penasaran? Ayo kita buat.
 
 ## Yang disiapkan
 
-- papan relay ESP32-C6. Papan lain bisa, lihat [Papan kalian beda?](#papan-kalian-beda)
-- Wi-Fi 2,4 GHz yang tersambung internet
-- HP atau laptop di Wi-Fi yang sama
-- kabel USB data. Kabel yang cuma untuk mengisi daya tidak bisa dipakai
+| Barang | Keterangan |
+|---|---|
+| Papan relay ESP32-C6 | relay-nya di pin 19, sudah menyatu di papan. Papan lain bisa, lihat [Papan kalian beda?](#papan-kalian-beda) |
+| Kabel USB data | kabel yang cuma untuk mengisi daya tidak bisa dipakai |
+| Wi-Fi 2,4 GHz | tersambung internet. ESP32-C6 tidak bisa 5 GHz |
+| HP atau laptop | di Wi-Fi yang sama |
+| Akun DeepSeek | berbayar, isi sedikit saja. Dibuat di langkah 2 |
+| Kipas USB | boleh menyusul. Lampu relay di papan sudah cukup untuk belajar |
+
+**Tidak perlu merakit apa-apa dulu.** Kerjakan sampai relay-nya berbunyi klik, baru pasang kipas.
+
+> [!WARNING]
+> - **Jangan dipakai untuk kompor, pemanas, atau kunci pintu.** AI bisa salah.
+> - **Kipas listrik PLN?** Jangan menyentuh papannya waktu tersambung. Untuk belajar, pakai kipas USB.
+> - **Kunci API ikut tersimpan di alat.** Untuk dipakai sendiri tidak apa-apa. Jangan bagikan alat atau file `.bin`-nya.
 
 ## Langkah demi langkah
 
 Kerjakan berurutan. Tiap langkah ada tanda berhasilnya. Belum muncul? Jangan lanjut dulu, lihat [Kalau ada masalah](#kalau-ada-masalah).
+
+| Langkah | Hasilnya |
+|---|---|
+| [0. Pasang alatnya](#0-pasang-alatnya-sekali-saja) | laptop siap |
+| [1. Ambil programnya](#1-ambil-programnya) | kodenya ada di laptop |
+| [2. Buat kunci DeepSeek](#2-buat-kunci-deepseek) | boleh bertanya ke AI |
+| [3. Isi Wi-Fi dan kuncinya](#3-isi-wi-fi-dan-kuncinya) | alat bisa tersambung |
+| [4. Upload](#4-upload) | program masuk ke papan |
+| [5. Coba](#5-coba) | **klik! relay menyala** |
+| [6. Tidak lewat AI](#6-tidak-lewat-ai) | tetap bisa tanpa internet |
 
 ### 0. Pasang alatnya, sekali saja
 
@@ -66,7 +132,7 @@ Platform ESP32 (pioarduino), ArduinoJson, dan RelayAman **tidak perlu dipasang s
 3. Buka **API keys**, lalu buat kunci baru.
 4. Langsung salin kuncinya, karena biasanya cuma ditampilkan sekali.
 
-Kunci ini seperti dompet. Jangan masuk ke screenshot, chat, atau GitHub.
+**Kenapa perlu kunci?** Dari kunci itu DeepSeek tahu saldo siapa yang dipakai. Jadi kunci ini seperti dompet. Jangan masuk ke screenshot, chat, atau GitHub.
 
 ### 3. Isi Wi-Fi dan kuncinya
 
@@ -81,7 +147,9 @@ Kunci ini seperti dompet. Jangan masuk ke screenshot, chat, atau GitHub.
 #define DEEPSEEK_API_KEY "sk-..."
 ```
 
-**Berhasil kalau** nama `secrets.h` berwarna abu-abu di sisi kiri. Artinya Git mengabaikannya, jadi kunci kalian tidak ikut ter-push.
+**Berhasil kalau** nama `secrets.h` berwarna abu-abu di sisi kiri. Artinya Git mengabaikannya.
+
+**Kenapa di file terpisah?** Supaya programnya boleh kalian bagikan di GitHub, tapi password dan kuncinya tetap tinggal di laptop.
 
 ### 4. Upload
 
@@ -105,16 +173,22 @@ Buka di HP: http://192.168.1.37
 
 **Berhasil kalau** relay berbunyi klik dan muncul "Kipas nyala 60 menit."
 
+**Tidak berhasil?** Dua yang paling sering:
+- Halamannya tidak terbuka: HP masih memakai data seluler, atau di Wi-Fi yang berbeda.
+- Muncul "Saldo habis.": saldo DeepSeek belum diisi.
+
 Browser menulis "Not secure" atau "Tidak aman"? Itu wajar, karena halamannya cuma ada di jaringan rumah kalian dan memakai `http`. Kunci API tidak lewat halaman itu. Dari alat ke DeepSeek tetap memakai `https`.
 
 Kalimat lain yang bisa dicoba:
 
 | Kalimat | Hasilnya |
 |---|---|
+| gerah | nyala 60 menit |
 | sumuk banget | nyala 60 menit |
 | nyalain sampai dua jam lagi | nyala 120 menit |
 | sudah dingin nih | mati |
 | aku berangkat kuliah dulu | mati |
+| jangan dinyalakan | mati |
 | nyalakan kompor | ditolak |
 
 Malas mengetik? Tekan gambar mikrofon di keyboard HP, lalu bicara.
@@ -123,17 +197,90 @@ Malas mengetik? Tekan gambar mikrofon di keyboard HP, lalu bicara.
 
 Internet mati? Tekan tombol **BOOT** di papan untuk menyalakan atau mematikan kipas.
 
-## Mengubah aturannya
+**Kenapa perlu tombol?** Alat di rumah tidak boleh lumpuh cuma karena internetnya putus. AI itu tambahan, bukan satu-satunya jalan.
 
-Aturan untuk AI ada di `src/main.cpp`, bagian `ATURAN`. Ada kalimat yang salah dipahami? Tambahkan penjelasannya di situ, lalu coba dari laptop, tanpa upload:
+## Bagaimana cara kerjanya?
 
-```bash
-python3 uji/uji_kalimat.py "aku berangkat kuliah dulu"
+Sudah jalan? Sekarang lihat isinya. Ada empat bagian yang penting.
+
+### Aturan untuk AI
+
+Di `src/main.cpp`, bagian `ATURAN`. Ini potongannya:
+
+```
+Gerah, panas, atau sumuk berarti nyala. Dingin, atau orangnya pergi, berarti mati.
+Kalau kalimatnya tidak berhubungan dengan kipas atau udara kamar, jawab {"kipas":"tolak"}.
 ```
 
-Di Windows, tulis `python`, bukan `python3`. Tanpa kalimat di belakangnya, program itu menguji 18 kalimat, masing-masing 5 kali.
+**Kenapa ada "tolak"?** Supaya AI punya jawaban untuk kalimat yang tidak nyambung. Tanpa itu, AI terpaksa memilih antara nyala dan mati.
 
-**Mau menambah alat, misalnya lampu?** Yang diubah ada tiga:
+### Permintaan ke DeepSeek
+
+```cpp
+req["response_format"]["type"] = "json_object";
+req["temperature"] = 0;
+req["max_tokens"] = 60;
+```
+
+| Baris | Kenapa ditulis begitu |
+|---|---|
+| `json_object` | jawabannya berupa data, bukan "Baik, kipas saya nyalakan". Program lebih mudah membacanya |
+| `temperature` 0 | kalimat yang sama dijawab sebisa mungkin sama |
+| `max_tokens` 60 | jawabannya memang pendek, jadi biayanya ikut dibatasi |
+
+### Pemeriksa jawaban
+
+Di `include/perintah.h`:
+
+```cpp
+if (!j["menit"].is<int>()) return p;               // harus angka bulat
+int menit = j["menit"];
+if (menit < 1 || menit > MENIT_TERLAMA) return p;  // tidak masuk akal
+```
+
+**Kenapa diperiksa lagi, padahal aturannya sudah jelas?** Karena aturan untuk AI itu permintaan, bukan jaminan. Kalau AI menjawab "nyala 99999 menit", di sinilah jawaban itu berhenti.
+
+### Batas waktu
+
+```cpp
+kipas.mati();  // supaya hitungannya mulai dari nol
+kipas.batas(menit * 60UL);
+kipas.nyala();
+```
+
+**Kenapa waktunya dihitung di ESP32, bukan di AI?** AI cuma dipanggil sekali, waktu kalimatnya dikirim. Sesudah itu internet boleh putus, kipasnya tetap mati tepat waktu.
+
+## Tantangan: jadikan punya kalian
+
+### 1. Ajari bahasa daerah kalian (mudah)
+
+"Hareudang euy" ternyata sudah dipahami. Tapi waktu kucoba "ongkep", jawabannya malah ditolak. Coba sendiri dari laptop, tanpa upload:
+
+```bash
+python3 uji/uji_kalimat.py "ongkep"
+```
+
+```
+{"kipas":"tolak"}
+```
+
+Di Windows, tulis `python`, bukan `python3`.
+
+Sekarang buka `ATURAN` di `src/main.cpp`, lalu tambahkan katanya:
+
+```
+Gerah, panas, sumuk, atau ongkep berarti nyala.
+```
+
+Simpan, lalu jalankan lagi perintah tadi. Jawabannya berubah menjadi `{"kipas":"nyala","menit":60}`. Cuma menambah satu kata, bukan menambah `if`. Kalau sudah benar, baru upload.
+
+Di rumah kalian bilangnya apa?
+
+Tanpa kalimat di belakangnya, program itu menguji 18 kalimat, masing-masing 5 kali. Jalankan setiap habis mengubah aturan, supaya kalimat lama tidak ikut rusak.
+
+### 2. Tambah lampu (sedang)
+
+Yang diubah ada tiga:
 1. aturannya di `ATURAN`
 2. pemeriksanya di `include/perintah.h`
 3. pin dan relay-nya di `src/main.cpp`
@@ -145,9 +292,13 @@ g++ -std=c++17 -Iinclude -I.pio/libdeps/c6/ArduinoJson/src uji/uji.cpp -o uji/pe
 ./uji/perintah
 ```
 
-Baris terakhirnya harus `gagal=0`.
+Baris terakhirnya harus `gagal=0`. Pemeriksanya jangan dilewati.
 
-Pemeriksanya jangan dilewati. Di situlah perintah aneh seperti "nyala 99999 menit" ditolak.
+### 3. Tambah sensor suhu (sulit)
+
+Kirim suhu kamar bersama kalimatnya, misalnya `suhu 31 derajat. aku mau tidur`. Lalu tulis di `ATURAN` apa yang harus dilakukan dengan angka itu.
+
+Berhasil membuat sesuatu? Ceritakan di [Issues](https://github.com/hendrieepis/esp32-remote-kalimat/issues). Aku mau lihat.
 
 ## Papan kalian beda?
 
@@ -190,6 +341,7 @@ Pemeriksanya jangan dilewati. Di situlah perintah aneh seperti "nyala 99999 meni
 | Mati sendiri setelah 1 menit | jalan |
 | Kunci API salah | muncul "Kunci API ditolak." |
 | 18 kalimat, masing-masing 5 kali | selalu sesuai harapan |
+| Satu kata "gerah", 4 kali | selalu menyala 60 menit |
 | Tombol BOOT, dan membuka dari HP | belum dicatat |
 | Papan selain ESP32-C6 | belum |
 
@@ -200,5 +352,7 @@ Pemeriksanya jangan dilewati. Di situlah perintah aneh seperti "nyala 99999 meni
 - [Kode error](https://api-docs.deepseek.com/quick_start/error_codes/)
 - [ArduinoJson](https://arduinojson.org/)
 - [RelayAman](https://github.com/hendrieepis/RelayAman), library untuk batas waktunya
+
+Ini program untuk video episode 1 seri **ESP32 + AI**.
 
 Lisensi: [MIT](LICENSE).
