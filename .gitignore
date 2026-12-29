@@ -1,0 +1,5 @@
+.pio/
+.vscode/
+include/secrets.h
+uji/perintah
+__pycache__/

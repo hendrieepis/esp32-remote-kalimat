@@ -1,0 +1,16 @@
+name: Kompilasi
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  kompilasi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install platformio
+      # Kunci dan password asli tidak ada di repo, jadi dipakai isi contohnya.
+      - run: cp include/secrets.example.h include/secrets.h
+      - run: pio run -e c6 || pio run -e c6
+      - name: Uji pemeriksa perintah
+        run: g++ -std=c++17 -Iinclude -I.pio/libdeps/c6/ArduinoJson/src uji/uji.cpp -o uji/perintah && ./uji/perintah
