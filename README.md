@@ -138,6 +138,15 @@ Di Windows, tulis `python`, bukan `python3`. Tanpa kalimat di belakangnya, progr
 2. pemeriksanya di `include/perintah.h`
 3. pin dan relay-nya di `src/main.cpp`
 
+Setelah pemeriksanya diubah, uji di laptop (Linux atau macOS, perlu `g++`). Kompilasi dulu sekali di langkah 4, supaya ArduinoJson-nya sudah terunduh:
+
+```bash
+g++ -std=c++17 -Iinclude -I.pio/libdeps/c6/ArduinoJson/src uji/uji.cpp -o uji/perintah
+./uji/perintah
+```
+
+Baris terakhirnya harus `gagal=0`.
+
 Pemeriksanya jangan dilewati. Di situlah perintah aneh seperti "nyala 99999 menit" ditolak.
 
 ## Papan kalian beda?
