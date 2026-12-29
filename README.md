@@ -18,4 +18,4 @@ Baru pertama kali? Ikuti [langkah demi langkah](https://hendrieepis.github.io/es
 
 **Jangan dipakai untuk kompor, pemanas, atau kunci pintu.** AI bisa salah.
 
-Video: [episode 1 seri ESP32 + AI](https://youtu.be/aIhMRlLbAsE). Lisensi: [MIT](LICENSE).
+Video: [episode 1 seri ESP32 + AI](https://youtu.be/YQdRQP-s2IA). Lisensi: [MIT](LICENSE).
