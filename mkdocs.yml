@@ -1,0 +1,23 @@
+site_name: Remote Kalimat ESP32-C6
+site_url: https://hendrieepis.github.io/esp32-remote-kalimat/
+site_description: Tutorial remote kipas ESP32-C6 yang paham kalimat bebas, memakai DeepSeek
+repo_url: https://github.com/hendrieepis/esp32-remote-kalimat
+edit_uri: ""
+theme:
+  name: readthedocs
+  locale: id
+  highlightjs: true
+  navigation_depth: 3
+extra_css: [gaya.css]
+markdown_extensions: [admonition, attr_list, md_in_html]
+validation:
+  anchors: warn
+nav:
+  - Kenapa menarik: index.md
+  - Yang disiapkan: persiapan.md
+  - Langkah demi langkah: langkah.md
+  - Cara kerjanya: cara-kerja.md
+  - Tantangan: tantangan.md
+  - Papan kalian beda?: papan-lain.md
+  - Kalau ada masalah: masalah.md
+  - Catatan: catatan.md

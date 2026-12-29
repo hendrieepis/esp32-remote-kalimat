@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Kalimat dari HP dikirim ESP32-C6 ke DeepSeek, jawabannya diperiksa, lalu relay menyala atau ditolak">
+<defs><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff4dc"/></marker></defs>
+<rect width="1200" height="640" rx="28" fill="#1b2850"/>
+<rect x="420" y="40" width="360" height="370" rx="24" fill="#1f5a58" stroke="#52d3a2" stroke-width="3"/>
+<text x="600" y="86" text-anchor="middle" font-size="30" font-weight="700" fill="#52d3a2">ESP32-C6</text>
+<g fill="#fff4dc"><rect x="40" y="105" width="270" height="120" rx="18"/><rect x="450" y="115" width="300" height="100" rx="16"/><rect x="450" y="290" width="300" height="100" rx="16"/><rect x="890" y="105" width="270" height="120" rx="18"/></g>
+<g text-anchor="middle" fill="#1c2b33">
+<text x="175" y="145" font-size="26" font-weight="700">1. HP</text><text x="175" y="178" font-size="20">"aku mau tidur,</text><text x="175" y="204" font-size="20">tapi masih gerah"</text>
+<text x="600" y="157" font-size="25" font-weight="700">2. Meneruskan</text><text x="600" y="190" font-size="20">kalimatnya apa adanya</text>
+<text x="1025" y="145" font-size="26" font-weight="700">3. DeepSeek</text><text x="1025" y="178" font-size="20">menerjemahkan</text><text x="1025" y="204" font-size="20">jadi perintah</text>
+<text x="600" y="332" font-size="25" font-weight="700">4. Memeriksa</text><text x="600" y="365" font-size="20">jawabannya masuk akal?</text>
+</g>
+<g fill="none" stroke="#fff4dc" stroke-width="5" marker-end="url(#p)"><path d="M314 165H442"/><path d="M754 165H882"/><path d="M1025 229V340H758"/><path d="M530 394V500"/><path d="M670 394V500"/></g>
+<g font-size="20" fill="#fff4dc" text-anchor="middle"><text x="362" y="145">Wi-Fi</text><text x="828" y="145">internet</text><text x="982" y="378" font-family="Consolas, Menlo, monospace" font-size="19" fill="#ffb238">{"kipas":"nyala","menit":60}</text><text x="484" y="460">ya</text><text x="724" y="460">tidak</text></g>
+<rect x="250" y="508" width="330" height="92" rx="18" fill="#52d3a2"/><rect x="620" y="508" width="330" height="92" rx="18" fill="#f15b50"/>
+<g text-anchor="middle"><text x="415" y="546" font-size="25" font-weight="700" fill="#1c2b33">5. Relay menyala</text><text x="415" y="578" font-size="20" fill="#1c2b33">60 menit, lalu mati sendiri</text><text x="785" y="546" font-size="25" font-weight="700" fill="#1c2b33">Ditolak</text><text x="785" y="578" font-size="20" fill="#1c2b33">kipas tidak diubah</text></g>
+</svg>
