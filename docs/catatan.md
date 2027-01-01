@@ -26,4 +26,4 @@
 - [ArduinoJson](https://arduinojson.org/)
 - [RelayAman](https://github.com/hendrieepis/RelayAman), library untuk batas waktunya
 
-Videonya: [episode 1 seri ESP32 + AI](https://youtu.be/Y-dsm-a66Tk).
+Videonya: [episode 1 seri ESP32 + AI](https://youtu.be/0c4EPjs0xyE).
