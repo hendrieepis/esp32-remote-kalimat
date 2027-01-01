@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="Tutorial remote kipas ESP32-C6 yang paham kalimat bebas, memakai DeepSeek" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-remote-kalimat/" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Remote Kalimat ESP32-C6</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Kenapa menarik";
+        var mkdocs_page_input_path = "index.md";
+        var mkdocs_page_url = "/esp32-remote-kalimat/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="." class="icon icon-home"> Remote Kalimat ESP32-C6
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Kenapa menarik</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#kenapa-ini-menarik">Kenapa ini menarik?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#masalahnya-manusia-tidak-bicara-seperti-program">Masalahnya: manusia tidak bicara seperti program</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cara-yang-biasa-dipakai">Cara yang biasa dipakai</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#idenya-ai-menerjemahkan-program-yang-memutuskan">Idenya: AI menerjemahkan, program yang memutuskan</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="cara-kerja/">Cara kerjanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="papan-lain/">Papan kalian beda?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href=".">Remote Kalimat ESP32-C6</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Kenapa menarik</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="ketik-gerah-kipasnya-langsung-nyala">Ketik "gerah", kipasnya langsung nyala</h1>
+<p><img alt="HP mengirim kalimat &quot;aku mau tidur, tapi masih gerah&quot;, lalu kipas menyala" src="gambar/remote-kalimat.png" /></p>
+<p>Coba perhatikan kalimat ini: <strong>"aku mau tidur, tapi masih gerah"</strong>.</p>
+<p>Tidak ada kata "kipas". Tidak ada kata "nyala". Tapi kipasnya menyala satu jam, lalu mati sendiri waktu kalian sudah tidur.</p>
+<p>Kok ESP32 bisa paham?</p>
+<h2 id="kenapa-ini-menarik">Kenapa ini menarik?</h2>
+<ul>
+<li><strong>Tidak ada perintah yang harus dihafal.</strong> Orang serumah bisa langsung memakainya, dengan bahasa sehari-hari.</li>
+<li><strong>Tidak perlu memasang aplikasi.</strong> Cukup browser di HP. Malas mengetik? Pakai mikrofon di keyboard.</li>
+<li><strong>Murah.</strong> Sekitar Rp900 untuk 1.000 kalimat (hitungan Desember 2026, harga bisa berubah).</li>
+<li><strong>Polanya bisa dipakai lagi.</strong> Hari ini kipas, besok lampu. Cara kerjanya sama.</li>
+</ul>
+<h2 id="masalahnya-manusia-tidak-bicara-seperti-program">Masalahnya: manusia tidak bicara seperti program</h2>
+<p>Cara yang pertama terpikir biasanya <code>if</code>:</p>
+<pre><code class="language-cpp">// contoh saja, tidak dipakai di proyek ini
+if (kalimat.indexOf(&quot;nyala&quot;) &gt;= 0) nyalakan(60);
+</code></pre>
+<p>Sekarang coba tiga kalimat ini:</p>
+<table>
+<thead>
+<tr>
+<th>Kalimat</th>
+<th>Maksudnya</th>
+<th>Yang dilakukan <code>if</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sumuk banget</td>
+<td>nyalakan</td>
+<td>diam saja, tidak ada kata "nyala"</td>
+</tr>
+<tr>
+<td>jangan dinyalakan</td>
+<td>jangan nyala</td>
+<td><strong>malah menyala</strong>, karena ada kata "nyala"</td>
+</tr>
+<tr>
+<td>nyalain sampai dua jam lagi</td>
+<td>nyala 120 menit</td>
+<td>nyala 60 menit, lamanya tidak terbaca</td>
+</tr>
+</tbody>
+</table>
+<p>Bisa ditambal dengan <code>if</code> lagi. Lalu ada yang mengetik "panas", "hareudang", "setengah jam aja", dan daftarnya tidak pernah selesai.</p>
+<h2 id="cara-yang-biasa-dipakai">Cara yang biasa dipakai</h2>
+<table>
+<thead>
+<tr>
+<th>Cara</th>
+<th>Bagusnya</th>
+<th>Kurangnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tombol di halaman web, atau kirim <code>1</code> dan <code>0</code></td>
+<td>cepat, gratis, tidak bisa salah paham</td>
+<td>cuma bisa yang ada tombolnya</td>
+</tr>
+<tr>
+<td>Kata kunci lewat Telegram atau MQTT</td>
+<td>bisa dari luar rumah</td>
+<td>perintahnya harus persis, dan lewat server orang lain</td>
+</tr>
+<tr>
+<td>Aplikasi IoT siap pakai</td>
+<td>tampilannya sudah jadi</td>
+<td>harus ikut aplikasi dan aturan layanannya</td>
+</tr>
+<tr>
+<td>Speaker pintar</td>
+<td>bisa diajak bicara</td>
+<td>perlu beli alatnya, dan perangkat kalian harus didukung</td>
+</tr>
+</tbody>
+</table>
+<p>Jujur saja: <strong>kalau kalian cuma perlu nyala dan mati, pakai tombol.</strong> Lebih cepat dan gratis. Proyek ini berguna kalau kalimatnya bebas, dan maksudnya harus ditebak dulu.</p>
+<h2 id="idenya-ai-menerjemahkan-program-yang-memutuskan">Idenya: AI menerjemahkan, program yang memutuskan</h2>
+<p><img alt="Blok diagram: HP, ESP32-C6, DeepSeek, lalu relay" src="gambar/alur.svg" /></p>
+<ol>
+<li>Kalian menulis kalimat bebas di HP.</li>
+<li>ESP32-C6 mengirimnya ke DeepSeek. <strong>AI-nya tidak ada di dalam ESP32.</strong></li>
+<li>DeepSeek membalas data pendek: <code>{"kipas":"nyala","menit":60}</code>.</li>
+<li>ESP32-C6 memeriksa balasan itu. Masuk akal? Baru relay dinyalakan.</li>
+</ol>
+<p>Langkah 4 yang paling penting. AI bisa salah, jadi AI tidak pernah menyentuh relay secara langsung.</p>
+<p>Penasaran? Ayo kita buat.</p>
+<p><a class="tombol" href="persiapan/">Mulai dari yang disiapkan</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="persiapan/" class="btn btn-neutral float-right" title="Yang disiapkan">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-remote-kalimat" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+      <span><a href="persiapan/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
+
+<!--
+MkDocs version : 1.6.1
+Build Date UTC : 2027-01-01 08:58:41.074309+00:00
+-->

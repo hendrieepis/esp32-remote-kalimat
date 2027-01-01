@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-remote-kalimat/catatan/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Catatan - Remote Kalimat ESP32-C6</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Catatan";
+        var mkdocs_page_input_path = "catatan.md";
+        var mkdocs_page_url = "/esp32-remote-kalimat/catatan/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Remote Kalimat ESP32-C6
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa menarik</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cara-kerja/">Cara kerjanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../papan-lain/">Papan kalian beda?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Catatan</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#yang-perlu-diketahui">Yang perlu diketahui</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sudah-dicoba">Sudah dicoba?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#rujukan">Rujukan</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Remote Kalimat ESP32-C6</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Catatan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="catatan">Catatan</h1>
+<h2 id="yang-perlu-diketahui">Yang perlu diketahui</h2>
+<ul>
+<li>Halamannya bisa dibuka siapa saja di Wi-Fi yang sama, dan tiap kalimat memakai saldo kalian. Jangan dipasang di Wi-Fi umum.</li>
+<li>Selama menunggu AI, tombol dan batas waktu ikut tertahan. Biasanya sekitar satu detik, tapi bisa belasan detik kalau internetnya bermasalah.</li>
+<li>Balasan DeepSeek dibaca dengan <code>http.getString()</code>. Jangan diganti <code>deserializeJson(res, http.getStream())</code>: isinya datang belakangan, jadi yang terbaca kosong.</li>
+</ul>
+<h2 id="sudah-dicoba">Sudah dicoba?</h2>
+<table>
+<thead>
+<tr>
+<th>Yang dicoba</th>
+<th>Hasilnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Papan relay ESP32-C6, dibuka dari browser laptop</td>
+<td>jalan, jawaban datang sekitar 1 detik</td>
+</tr>
+<tr>
+<td>Mati sendiri setelah 1 menit</td>
+<td>jalan</td>
+</tr>
+<tr>
+<td>Kunci API salah</td>
+<td>muncul "Kunci API ditolak."</td>
+</tr>
+<tr>
+<td>18 kalimat, masing-masing 5 kali</td>
+<td>selalu sesuai harapan</td>
+</tr>
+<tr>
+<td>Satu kata "gerah", 4 kali</td>
+<td>selalu menyala 60 menit</td>
+</tr>
+<tr>
+<td>Tombol BOOT, dan membuka dari HP</td>
+<td>belum dicatat</td>
+</tr>
+<tr>
+<td>Papan selain ESP32-C6</td>
+<td>belum</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rujukan">Rujukan</h2>
+<ul>
+<li><a href="https://api-docs.deepseek.com/guides/json_mode">Mode JSON DeepSeek</a></li>
+<li><a href="https://api-docs.deepseek.com/quick_start/pricing/">Harga dan nama model</a></li>
+<li><a href="https://api-docs.deepseek.com/quick_start/error_codes/">Kode error</a></li>
+<li><a href="https://arduinojson.org/">ArduinoJson</a></li>
+<li><a href="https://github.com/hendrieepis/RelayAman">RelayAman</a>, library untuk batas waktunya</li>
+</ul>
+<p>Videonya: <a href="https://youtu.be/0c4EPjs0xyE">episode 1 seri ESP32 + AI</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../masalah/" class="btn btn-neutral float-left" title="Kalau ada masalah"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-remote-kalimat" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../masalah/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

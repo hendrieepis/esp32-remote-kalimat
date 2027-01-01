@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-remote-kalimat/langkah/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Langkah demi langkah - Remote Kalimat ESP32-C6</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Langkah demi langkah";
+        var mkdocs_page_input_path = "langkah.md";
+        var mkdocs_page_url = "/esp32-remote-kalimat/langkah/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Remote Kalimat ESP32-C6
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa menarik</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Langkah demi langkah</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#0-pasang-alatnya-sekali-saja">0. Pasang alatnya, sekali saja</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#1-ambil-programnya">1. Ambil programnya</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-buat-kunci-deepseek">2. Buat kunci DeepSeek</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-isi-wi-fi-dan-kuncinya">3. Isi Wi-Fi dan kuncinya</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-upload">4. Upload</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-coba">5. Coba</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-tidak-lewat-ai">6. Tidak lewat AI</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cara-kerja/">Cara kerjanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../papan-lain/">Papan kalian beda?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Remote Kalimat ESP32-C6</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Langkah demi langkah</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="langkah-demi-langkah">Langkah demi langkah</h1>
+<p>Kerjakan berurutan. Tiap langkah ada tanda berhasilnya. Belum muncul? Jangan lanjut dulu, lihat <a href="../masalah/">Kalau ada masalah</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Hasilnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#0-pasang-alatnya-sekali-saja">0. Pasang alatnya</a></td>
+<td>laptop siap</td>
+</tr>
+<tr>
+<td><a href="#1-ambil-programnya">1. Ambil programnya</a></td>
+<td>kodenya ada di laptop</td>
+</tr>
+<tr>
+<td><a href="#2-buat-kunci-deepseek">2. Buat kunci DeepSeek</a></td>
+<td>boleh bertanya ke AI</td>
+</tr>
+<tr>
+<td><a href="#3-isi-wi-fi-dan-kuncinya">3. Isi Wi-Fi dan kuncinya</a></td>
+<td>alat bisa tersambung</td>
+</tr>
+<tr>
+<td><a href="#4-upload">4. Upload</a></td>
+<td>program masuk ke papan</td>
+</tr>
+<tr>
+<td><a href="#5-coba">5. Coba</a></td>
+<td><strong>klik! relay menyala</strong></td>
+</tr>
+<tr>
+<td><a href="#6-tidak-lewat-ai">6. Tidak lewat AI</a></td>
+<td>tetap bisa tanpa internet</td>
+</tr>
+</tbody>
+</table>
+<h2 id="0-pasang-alatnya-sekali-saja">0. Pasang alatnya, sekali saja</h2>
+<p>Sudah pernah memakai PlatformIO? Langsung ke langkah 1.</p>
+<ol>
+<li>Pasang <a href="https://code.visualstudio.com/">Visual Studio Code</a> dan <a href="https://git-scm.com/downloads">Git</a>.</li>
+<li>Buka VS Code, klik ikon <strong>Extensions</strong> di sisi kiri, cari <strong>PlatformIO IDE</strong>, lalu klik <strong>Install</strong>.</li>
+<li>Tunggu sampai selesai, lalu tutup dan buka lagi VS Code.</li>
+</ol>
+<p><strong>Berhasil kalau</strong> ikon PlatformIO, berbentuk kepala semut, muncul di sisi kiri.</p>
+<p>Lalu cek versinya. Klik ikon PlatformIO, pilih <strong>Miscellaneous</strong>, <strong>New Terminal</strong>, dan ketik:</p>
+<pre><code class="language-bash">pio --version
+</code></pre>
+<p>Minimal 6.1.19. Kurang dari itu? Jalankan <code>pio upgrade</code>.</p>
+<p>Platform ESP32 (pioarduino), ArduinoJson, dan RelayAman <strong>tidak perlu dipasang sendiri</strong>. PlatformIO mengunduhnya otomatis di langkah 4.</p>
+<h2 id="1-ambil-programnya">1. Ambil programnya</h2>
+<ol>
+<li>Di VS Code, tekan <code>Ctrl+Shift+P</code>, ketik <code>Git: Clone</code>, lalu tekan Enter.</li>
+<li>Tempel alamat ini, lalu tekan Enter: <code>https://github.com/hendrieepis/esp32-remote-kalimat.git</code></li>
+<li>Pilih folder tempat menyimpannya, lalu klik <strong>Open</strong>.</li>
+</ol>
+<p><strong>Berhasil kalau</strong> di sisi kiri terlihat folder <code>include</code>, <code>src</code>, dan file <code>platformio.ini</code>. Kalau yang terlihat folder lain, yang terbuka folder yang salah.</p>
+<h2 id="2-buat-kunci-deepseek">2. Buat kunci DeepSeek</h2>
+<ol>
+<li>Daftar di <a href="https://platform.deepseek.com/">platform.deepseek.com</a>.</li>
+<li>Isi saldo, sedikit saja dulu.</li>
+<li>Buka <strong>API keys</strong>, lalu buat kunci baru.</li>
+<li>Langsung salin kuncinya, karena biasanya cuma ditampilkan sekali.</li>
+</ol>
+<p><strong>Kenapa perlu kunci?</strong> Dari kunci itu DeepSeek tahu saldo siapa yang dipakai. Jadi kunci ini seperti dompet. Jangan masuk ke screenshot, chat, atau GitHub.</p>
+<h2 id="3-isi-wi-fi-dan-kuncinya">3. Isi Wi-Fi dan kuncinya</h2>
+<ol>
+<li>Di sisi kiri, buka folder <code>include</code>.</li>
+<li>Klik kanan <code>secrets.example.h</code>, pilih <strong>Copy</strong>. Klik kanan folder <code>include</code>, pilih <strong>Paste</strong>.</li>
+<li>Ganti nama salinannya menjadi <code>secrets.h</code>. Yang asli biarkan saja.</li>
+<li>Isi ketiganya, tanda kutipnya jangan dihapus, lalu simpan:</li>
+</ol>
+<pre><code class="language-cpp">#define WIFI_NAMA &quot;nama Wi-Fi kalian&quot;
+#define WIFI_SANDI &quot;password Wi-Fi kalian&quot;
+#define DEEPSEEK_API_KEY &quot;sk-...&quot;
+</code></pre>
+<p><strong>Berhasil kalau</strong> nama <code>secrets.h</code> berwarna abu-abu di sisi kiri. Artinya Git mengabaikannya.</p>
+<p><strong>Kenapa di file terpisah?</strong> Supaya programnya boleh kalian bagikan di GitHub, tapi password dan kuncinya tetap tinggal di laptop.</p>
+<h2 id="4-upload">4. Upload</h2>
+<ol>
+<li>Sambungkan papan ke laptop dengan kabel USB.</li>
+<li>Klik ikon PlatformIO, lalu buka <strong>c6</strong>, <strong>General</strong>, dan klik <strong>Upload</strong>. Yang pertama lama, karena mengunduh dulu.</li>
+<li>Sudah selesai? Di tempat yang sama, klik <strong>Monitor</strong>.</li>
+</ol>
+<p>Lebih suka mengetik? Buka terminal PlatformIO, lalu jalankan <code>pio run -t upload</code> dan <code>pio device monitor</code>.</p>
+<p><strong>Berhasil kalau</strong> ada tulisan <code>SUCCESS</code>, lalu di monitor muncul alamat seperti ini setiap 5 detik. Angkanya bisa berbeda:</p>
+<pre><code>Buka di HP: http://192.168.1.37
+</code></pre>
+<h2 id="5-coba">5. Coba</h2>
+<ol>
+<li>Sambungkan HP ke Wi-Fi yang sama.</li>
+<li>Buka alamat tadi di browser HP, lengkap dengan <code>http://</code> di depannya.</li>
+<li>Ketik <code>aku mau tidur, tapi masih gerah</code>, lalu tekan <strong>Kirim</strong>.</li>
+</ol>
+<p><strong>Berhasil kalau</strong> relay berbunyi klik dan muncul "Kipas nyala 60 menit."</p>
+<p><strong>Tidak berhasil?</strong> Dua yang paling sering:</p>
+<ul>
+<li>Halamannya tidak terbuka: HP masih memakai data seluler, atau di Wi-Fi yang berbeda.</li>
+<li>Muncul "Saldo habis.": saldo DeepSeek belum diisi.</li>
+</ul>
+<p>Browser menulis "Not secure" atau "Tidak aman"? Itu wajar, karena halamannya cuma ada di jaringan rumah kalian dan memakai <code>http</code>. Kunci API tidak lewat halaman itu. Dari alat ke DeepSeek tetap memakai <code>https</code>.</p>
+<p>Kalimat lain yang bisa dicoba:</p>
+<table>
+<thead>
+<tr>
+<th>Kalimat</th>
+<th>Hasilnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gerah</td>
+<td>nyala 60 menit</td>
+</tr>
+<tr>
+<td>sumuk banget</td>
+<td>nyala 60 menit</td>
+</tr>
+<tr>
+<td>nyalain sampai dua jam lagi</td>
+<td>nyala 120 menit</td>
+</tr>
+<tr>
+<td>sudah dingin nih</td>
+<td>mati</td>
+</tr>
+<tr>
+<td>aku berangkat kuliah dulu</td>
+<td>mati</td>
+</tr>
+<tr>
+<td>jangan dinyalakan</td>
+<td>mati</td>
+</tr>
+<tr>
+<td>nyalakan kompor</td>
+<td>ditolak</td>
+</tr>
+</tbody>
+</table>
+<p>Malas mengetik? Tekan gambar mikrofon di keyboard HP, lalu bicara.</p>
+<h2 id="6-tidak-lewat-ai">6. Tidak lewat AI</h2>
+<p>Internet mati? Tekan tombol <strong>BOOT</strong> di papan untuk menyalakan atau mematikan kipas.</p>
+<p><strong>Kenapa perlu tombol?</strong> Alat di rumah tidak boleh lumpuh cuma karena internetnya putus. AI itu tambahan, bukan satu-satunya jalan.</p>
+<p>Sudah jalan? Lihat <a href="../cara-kerja/">cara kerjanya</a>, atau langsung coba <a href="../tantangan/">tantangannya</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../persiapan/" class="btn btn-neutral float-left" title="Yang disiapkan"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../cara-kerja/" class="btn btn-neutral float-right" title="Cara kerjanya">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-remote-kalimat" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../persiapan/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../cara-kerja/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
